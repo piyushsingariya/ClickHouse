@@ -39,10 +39,10 @@ def docker_login(relogin: bool = True) -> None:
         "docker system info | grep --quiet -E 'Username|Registry'"
     ):
         Shell.check(  # pylint: disable=unexpected-keyword-arg
-            "docker login --username 'robotclickhouse' --password-stdin",
+            "docker login --username 'piyushsingariya' --password-stdin",
             strict=True,
             stdin_str=Secret.Config(
-                "dockerhub_robot_password", type=Secret.Type.AWS_SSM_VAR
+                "dockerhub_robot_password", type=Secret.Type.GH_SECRET
             ).get_value(),
             encoding="utf-8",
         )
@@ -62,7 +62,7 @@ def main():
 
     args = parse_args()
     image_path = "./ci/docker/clickhouse-server"
-    image_repo = "clickhouse/clickhouse-server"
+    image_repo = "piyushsingariya/clickhouse-server"
     platforms = "linux/arm64,linux/amd64"
 
     if args.no_arm:

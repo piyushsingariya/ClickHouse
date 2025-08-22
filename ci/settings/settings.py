@@ -29,7 +29,7 @@ ENABLE_ARTIFACTS_REPORT = True
 COMPRESS_THRESHOLD_MB = 32
 TEXT_CONTENT_EXTENSIONS = [".txt", ".log", ".err", ".out", ".tsv", ".csv", ".json"]
 
-DOCKERHUB_USERNAME = "robotclickhouse"
+DOCKERHUB_USERNAME = "piyushsingariya"
 DOCKERHUB_SECRET = "dockerhub_robot_password"
 
 CI_DB_DB_NAME = "default"

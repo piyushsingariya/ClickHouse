@@ -302,7 +302,7 @@ def test_docker_library(test_results: TestResults) -> None:
         tr.name
         for tr in test_results
         if (
-            tr.name.startswith("clickhouse/clickhouse-server")
+            tr.name.startswith("piyushsingariya/clickhouse-server")
             and "alpine" not in tr.name
         )
     ]
@@ -317,10 +317,10 @@ def test_docker_library(test_results: TestResults) -> None:
         repo_path = temp_path / repo
         git_runner(f"{GIT_PREFIX} clone {GITHUB_SERVER_URL}/{repo} {repo_path}")
         logging.info(
-            "Patching tests config to run clickhouse tests for clickhouse/clickhouse-server"
+            "Patching tests config to run clickhouse tests for piyushsingariya/clickhouse-server"
         )
         git_runner(
-            "sed -i '/testAlias+=(/ a[clickhouse/clickhouse-server]=clickhouse' "
+            "sed -i '/testAlias+=(/ a[piyushsingariya/clickhouse-server]=clickhouse' "
             f"{repo_path/'test/config.sh'}"
         )
         run_sh = (repo_path / "test/run.sh").absolute()
@@ -362,10 +362,10 @@ def main():
         assert not args.image_path and not args.image_repo
         if "server image" in args.check_name:
             image_path = "docker/server"
-            image_repo = "clickhouse/clickhouse-server"
+            image_repo = "piyushsingariya/clickhouse-server"
         elif "keeper image" in args.check_name:
             image_path = "docker/keeper"
-            image_repo = "clickhouse/clickhouse-keeper"
+            image_repo = "piyushsingariya/clickhouse-keeper"
         else:
             assert False, "Invalid --check-name"
     else:
